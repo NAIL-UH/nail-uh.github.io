@@ -176,6 +176,13 @@ body h6 {
   }
 }
 
+// Highlight-card badges; a tile can list several (e.g. a conference and a workshop).
+.nail-card-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
 .nail-badge {
   display: inline-block;
   padding: 0.3em 0.65em;
@@ -805,11 +812,18 @@ img.medium-zoom-image--opened {
   object-fit: contain;
 }
 
-.nail-pub-badge {
+// One badge per venue (e.g. ICLR and CoRL-WS), side by side on the preview's top-left corner.
+.nail-pub-badges {
   position: absolute;
   top: 6px;
   left: 6px;
   z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.nail-pub-badge {
   margin: 0;
   padding: 0.3em 0.6em;
   border-radius: 3px;
@@ -825,9 +839,8 @@ img.medium-zoom-image--opened {
   }
 }
 
-.nail-pub-badge-only .nail-pub-badge {
+.nail-pub-badge-only .nail-pub-badges {
   position: static;
-  display: inline-block;
 }
 
 .nail-pub-body {

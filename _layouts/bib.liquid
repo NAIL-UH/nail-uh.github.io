@@ -8,6 +8,8 @@
   - ★ (PhD) and ♦ (Master's) are stripped before name matching and shown as superscripts.
   - Lab members (scholar.last_name / first_name in _config.yml) are bold, not italic.
   - The venue line ends with the bold abbreviation, e.g. "In Proc. ... (CoRL), 2026".
+  - A paper also presented elsewhere (e.g. at a workshop) can set `also_abbr`,
+    `also_booktitle` and `also_year`: it gets a second badge and an "Also in ..." line.
   - Buttons follow the lab's format, with icons: Abs, Graph, arXiv, Bib, HTML, PDF,
     Supp, Blog, Code, Poster, Slides, then Demo (YouTube) or Project.
   - Graph toggles a panel with the entry's `graph` image (or its image preview).
@@ -29,23 +31,34 @@
 <div class="nail-pub">
   {% if site.enable_publication_thumbnails %}
     <div class="nail-pub-side">
+      {%- assign badge_abbrs = '' | split: '' -%}
+      {%- if entry.abbr -%}
+        {%- assign badge_abbrs = badge_abbrs | push: entry.abbr -%}
+      {%- endif -%}
+      {%- if entry.also_abbr -%}
+        {%- assign badge_abbrs = badge_abbrs | push: entry.also_abbr -%}
+      {%- endif -%}
       {%- capture badge_html -%}
-        {%- if entry.abbr -%}
-          {%- if site.data.venues[entry.abbr] -%}
-            {%- assign venue_style = null -%}
-            {%- if site.data.venues[entry.abbr].color != blank -%}
-              {%- assign venue_style = site.data.venues[entry.abbr].color | prepend: 'style="background-color:' | append: '"' -%}
-            {%- endif -%}
-            <abbr class="badge nail-pub-badge" {{ venue_style }}>
-              {%- if site.data.venues[entry.abbr].url -%}
-                <a href="{{ site.data.venues[entry.abbr].url }}">{{ entry.abbr }}</a>
+        {%- if badge_abbrs.size > 0 -%}
+          <div class="nail-pub-badges">
+            {%- for badge_abbr in badge_abbrs -%}
+              {%- if site.data.venues[badge_abbr] -%}
+                {%- assign venue_style = null -%}
+                {%- if site.data.venues[badge_abbr].color != blank -%}
+                  {%- assign venue_style = site.data.venues[badge_abbr].color | prepend: 'style="background-color:' | append: '"' -%}
+                {%- endif -%}
+                <abbr class="badge nail-pub-badge" {{ venue_style }}>
+                  {%- if site.data.venues[badge_abbr].url -%}
+                    <a href="{{ site.data.venues[badge_abbr].url }}">{{ badge_abbr }}</a>
+                  {%- else -%}
+                    {{ badge_abbr }}
+                  {%- endif -%}
+                </abbr>
               {%- else -%}
-                {{ entry.abbr }}
+                <abbr class="badge nail-pub-badge">{{ badge_abbr }}</abbr>
               {%- endif -%}
-            </abbr>
-          {%- else -%}
-            <abbr class="badge nail-pub-badge">{{ entry.abbr }}</abbr>
-          {%- endif -%}
+            {%- endfor -%}
+          </div>
         {%- endif -%}
       {%- endcapture -%}
 
@@ -247,6 +260,12 @@
     <div class="periodical">
       {{ periodical | strip }}
     </div>
+    {% if entry.also_booktitle %}
+      {% capture also_periodical %}<em>Also in {{ entry.also_booktitle }}</em>{% if entry.also_abbr %} (<b>{{ entry.also_abbr }}</b>){% endif %}{% if entry.also_year %}, {{ entry.also_year }}{% endif %}{% endcapture %}
+      <div class="periodical">
+        {{ also_periodical | strip }}
+      </div>
+    {% endif %}
     {% if entry.note %}
       <div class="periodical">
         {{ entry.note | strip }}

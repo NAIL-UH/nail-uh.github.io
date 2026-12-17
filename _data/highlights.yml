@@ -6,6 +6,8 @@
 # poster:      first-frame image for a video (same folder).
 # play_url:    for an image, where its play button goes (e.g. a YouTube demo).
 # alt:         what the video or image shows, read by screen readers.
+# badge:       the venue, e.g. CoRL 2026; a list such as [ICLR 2027, CoRL-WS 2026]
+#              shows one badge per venue.
 # description: one or two short sentences: the problem it solves, then the
 #              measured gain in numbers.
 # links:       buttons under the description. Labels "Paper", "Project page",
@@ -27,7 +29,7 @@
 - media: arxiv2026-safter-go2.mp4
   poster: arxiv2026-safter-go2.jpg
   alt: A Unitree Go2 quadruped navigating among red obstacles in the lab; a baseline policy knocks one over, then SAFTER brakes near an obstacle and reaches the goal
-  badge: CoRL-WS 2026
+  badge: [ICLR 2027, CoRL-WS 2026]
   title: "SAFTER: recoverability-aware safe reinforcement learning"
   description: "Trains RL through a differentiable, closed-form backup-CBF filter that certifies recoverability. Learns with 34–35% fewer samples than CBF-filtered RL and lifts safe-navigation success on unseen maps by up to 61.4 points over state-of-the-art methods."
   links:

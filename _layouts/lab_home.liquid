@@ -82,7 +82,12 @@ layout: default
           {% endif %}
 
           <div class="nail-card-body">
-            <span class="nail-badge">{{ tile.badge }}</span>
+            {% assign tile_badges = tile.badge | join: '|' | split: '|' %}
+            <div class="nail-card-badges">
+              {% for tile_badge in tile_badges %}
+                <span class="nail-badge">{{ tile_badge }}</span>
+              {% endfor %}
+            </div>
             <h3>{{ tile.title }}</h3>
             <p>{{ tile.description }}</p>
             {% if tile.links %}
